@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meme generator</title>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="app__header">
+        <h1 class="app__title">Meme <span class="app__title-accent">generator</span></h1>
+        <p class="app__tagline">Pick a template, add text blocks, drag them on the image, choose colors, download.</p>
+      </header>
+      <main class="app__main">
+        <section class="controls" aria-label="Meme controls">
+          <div class="field">
+            <label>Templates</label>
+            <div id="templates" class="templates" aria-label="Template picker"></div>
+          </div>
+          <div class="field">
+            <label for="templateInput">Add/upload more templates</label>
+            <input type="file" id="templateInput" accept="image/*" multiple />
+          </div>
+          <div class="field">
+            <label for="imageInput">Or upload your own image</label>
+            <input type="file" id="imageInput" accept="image/*" />
+          </div>
+          <div class="text-layers">
+            <div class="text-layers__header">
+              <span class="text-layers__title">Text blocks</span>
+              <button type="button" id="addTextLayerBtn" class="btn btn--small">Add text</button>
+            </div>
+            <p class="text-layers__hint">Drag text on the preview to move it.</p>
+            <div id="textLayersList" class="text-layers__list"></div>
+          </div>
+          <div class="field field--slider">
+            <label for="fontSize">Text size <span id="fontSizeLabel" class="value">48</span>px</label>
+            <input type="range" id="fontSize" min="8" max="120" value="48" />
+          </div>
+          <button type="button" id="downloadBtn" class="btn">Download meme</button>
+        </section>
+        <section class="preview" aria-label="Preview">
+          <canvas id="memeCanvas" width="640" height="360"></canvas>
+          <p id="hint" class="hint">Select a template or upload an image.</p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
